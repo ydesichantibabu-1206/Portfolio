@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YDESI CHANTI BABU | Web Developer Portfolio</title>
+
+<!-- AOS Scroll Animation -->
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --bg:#0f2027;
+    --bg-gradient:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    --text:#e0e0e0;
+    --card:rgba(255,255,255,0.05);
+    --accent:#00eaff;
+    --accent-hover:#00ffff;
+}
+.light{
+    --bg:#f4f4f4;
+    --text:#111;
+    --card:rgba(255,255,255,0.1);
+    --accent:#00bfff;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+    transition:.4s;
+    overflow-x:hidden;
+    scroll-behavior: smooth;
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(10px);
+    z-index: 300;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.navbar ul {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    padding: 14px 0;
+    margin: 0;
+}
+
+.navbar ul li {
+    margin: 0 20px;
+}
+
+.navbar ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.3s;
+    font-size: 16px;
+}
+
+.navbar ul li a:hover{
+    color: var(--accent);
+    transform: scale(1.1);
+}
+
+/* ================= THEME TOGGLE ================= */
+.theme-toggle{
+    position:fixed;
+    top:20px;
+    right:20px;
+    z-index:350;
+    background:var(--accent);
+    border:none;
+    padding:12px;
+    border-radius:50%;
+    font-size:18px;
+    cursor:pointer;
+    box-shadow: 0 0 15px var(--accent);
+    transition: .3s;
+}
+.theme-toggle:hover{
+    transform: scale(1.1);
+    box-shadow: 0 0 25px var(--accent-hover);
+}
+
+/* ================= HEADER ================= */
+header{
+    height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    z-index:1;
+    position:relative;
+    background: var(--bg-gradient);
+    scroll-margin-top: 70px;
+    overflow:hidden;
+}
+
+header h1{
+    font-size:3rem;
+    color: var(--accent);
+    text-shadow: 0 0 25px var(--accent);
+}
+
+header p{
+    margin-top:12px;
+    color:#cfcfcf;
+    font-size:1.2rem;
+}
+
+/* Resume Button */
+.resume-btn{
+    display:inline-block;
+    margin-top:25px;
+    padding:12px 35px;
+    border-radius:50px;
+    background:var(--accent);
+    color:#000;
+    font-weight:bold;
+    text-decoration:none;
+    transition:.4s;
+    box-shadow:0 0 15px var(--accent);
+}
+.resume-btn:hover{
+    transform: scale(1.05);
+    box-shadow:0 0 30px var(--accent-hover);
+}
+
+/* ================= SECTIONS ================= */
+section{
+    padding:70px 10%;
+    position:relative;
+    z-index:1;
+}
+
+h2{
+    font-size:2rem;
+    margin-bottom:30px;
+    color: var(--accent);
+    text-align:center;
+}
+
+/* ================= GLASSMORPHISM CARDS ================= */
+.card{
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(15px);
+    border-radius: 20px;
+    padding:30px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    transition: 0.4s;
+    cursor: default;
+}
+.card:hover{
+    transform: translateY(-10px);
+    box-shadow: 0 30px 60px rgba(0,234,255,0.4);
+}
+
+/* ================= GRID ================= */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:30px;
+}
+
+ul li{
+    margin:10px 0;
+    font-size: 16px;
+}
+
+/* ================= FOOTER ================= */
+footer{
+    padding:30px;
+    text-align:center;
+    background: #050505;
+    color:#777;
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:768px){
+    header h1{
+        font-size:2.2rem;
+    }
+    section{
+        padding:50px 6%;
+    }
+    .navbar ul{
+        flex-direction: column;
+        background: rgba(0,0,0,0.9);
+    }
+    .navbar ul li{
+        margin: 10px 0;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- PARTICLES -->
+<div id="particles-js"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#summary">Summary</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#project">Projects</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- THEME TOGGLE -->
+<button class="theme-toggle" onclick="toggleTheme()">🌙</button>
+
+<!-- HERO -->
+<header id="home" data-aos="zoom-in">
+    <div>
+        <h1 id="typing"></h1>
+        <p>Professional Web Developer | Frontend & Android Enthusiast</p>
+        <p>Anakapalle, Andhra Pradesh</p>
+        <a href="resume.pdf" download class="resume-btn">📄 Download Resume</a>
+    </div>
+</header>
+
+<!-- SUMMARY -->
+<section id="summary" data-aos="fade-up">
+    <div class="card tilt">
+        <h2>Professional Summary</h2>
+        <p>
+            Passionate Web Developer with experience in creating responsive, interactive, and
+            user-friendly web applications. Skilled in frontend and backend development with
+            knowledge of Android apps. Quick learner and team player with a commitment to
+            delivering high-quality software solutions.
+        </p>
+    </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+    <h2 data-aos="fade-right">Education</h2>
+    <div class="grid">
+        <div class="card tilt" data-aos="flip-left">
+            <h3>B.Tech (Computer Science)</h3>
+            <p>Dadi Institute of Engineering and Technology</p>
+            <p>CGPA: 8.75 (2023-2027)</p>
+        </div>
+        <div class="card tilt" data-aos="flip-up">
+            <h3>Intermediate</h3>
+            <p>Sri Chaitanya Junior College</p>
+            <p>CGPA: 9.4 (2023)</p>
+        </div>
+        <div class="card tilt" data-aos="flip-right">
+            <h3>SSC</h3>
+            <p>A.P Model School</p>
+            <p>CGPA: 9.7 (2021)</p>
+        </div>
+    </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+    <h2 data-aos="fade-left">Technical Skills</h2>
+    <div class="grid">
+        <div class="card tilt" data-aos="zoom-in">
+            <h3>Programming</h3>
+            <ul>
+                <li>Python – Scripting & Problem Solving</li>
+                <li>Java – OOP & Backend Fundamentals</li>
+            </ul>
+        </div>
+        <div class="card tilt" data-aos="zoom-in">
+            <h3>Web Development</h3>
+            <ul>
+                <li>HTML5, CSS3, JavaScript</li>
+                <li>Responsive Design & Animations</li>
+            </ul>
+        </div>
+        <div class="card tilt" data-aos="zoom-in">
+            <h3>Tools & Practices</h3>
+            <ul>
+                <li>Git & GitHub</li>
+                <li>Debugging & Optimization</li>
+                <li>Android Studio Basics</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+    <h2 data-aos="fade-up">Certifications & Internships</h2>
+    <div class="grid">
+        <div class="card tilt" data-aos="fade-right">
+            <h3>Cybersecurity Virtual Internship</h3>
+            <p>Palo Alto Networks (2024)</p>
+            <p>Learned fundamentals of cybersecurity, threat detection, and network security practices.</p>
+        </div>
+        <div class="card tilt" data-aos="fade-up">
+            <h3>Google AI-ML Virtual Internship</h3>
+            <p>Google (2024)</p>
+            <p>Completed hands-on projects with AI and Machine Learning algorithms and deployment basics.</p>
+        </div>
+        <div class="card tilt" data-aos="fade-left">
+            <h3>Google Android Developer Internship</h3>
+            <p>Google (2025)</p>
+            <p>Developed a simple Android application demonstrating UI/UX principles and Java programming.</p>
+        </div>
+        <div class="card tilt" data-aos="fade-right">
+            <h3>Java Full Stack Developer Internship</h3>
+            <p>(2025)</p>
+            <p>Built small Java-based web applications using Servlets, JSP, and basic database connectivity.</p>
+        </div>
+    </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="project">
+    <h2 data-aos="fade-up"> Project</h2>
+    <div class="card tilt" data-aos="zoom-in">
+        <h3>Foot Step Power Generator</h3>
+        <p>
+            Developed a prototype that generates electricity using kinetic energy from footsteps.
+            Worked on technical documentation, system optimization, and team collaboration.
+        </p>
+        <p><strong>Key Skills:</strong> Problem Solving, Technical Support, Team Collaboration</p>
+    </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+    <h2 data-aos="fade-up">Mini Projects</h2>
+    <div class="grid">
+        <div class="card tilt" data-aos="flip-left">
+            <h3>Personal Portfolio Website</h3>
+            <p>Designed and built my professional portfolio using HTML, CSS, and JavaScript with animations.</p>
+        </div>
+        <div class="card tilt" data-aos="flip-right">
+            <h3>Simple Calculator App</h3>
+            <p>Created a basic calculator app using Java and Swing for desktop applications.</p>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+    <h2 data-aos="fade-up">Contact</h2>
+    <div class="card tilt">
+        <p>📞 +91 9182812529</p>
+        <p>📧 ydesichanti@gmail.com</p>
+        <p>📍 Anakapalle, Andhra Pradesh</p>
+        <p>Open to internships, freelance projects, and entry-level developer roles.</p>
+    </div>
+</section>
+
+<footer>
+    © 2025 | YDESI CHANTI BABU
+</footer>
+
+<!-- ================= SCRIPTS ================= -->
+<script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+<script>
+particlesJS("particles-js",{particles:{number:{value:80},color:{value:"#00eaff"},size:{value:3},move:{speed:2},line_linked:{enable:true,color:"#00eaff"}}});
+</script>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>AOS.init({duration:1000,once:true});</script>
+
+<script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js"></script>
+<script>
+VanillaTilt.init(document.querySelectorAll(".tilt"),{max:15,speed:400,glare:true,"max-glare":0.3});
+</script>
